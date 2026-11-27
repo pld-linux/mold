@@ -64,6 +64,7 @@ EOF
 %build
 export CARGO_HOME="$(pwd)/.cargo-home"
 export MOLD_LIBDIR=%{_libdir}
+export PKG_CONFIG_ALLOW_CROSS=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 
 %cargo_build --frozen -p mold-cli
@@ -93,11 +94,11 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc LICENSE README.md docs/*.md
-%{_bindir}/ld.mold
+%attr(755,root,root) %{_bindir}/ld.mold
 %attr(755,root,root) %{_bindir}/mold
 %dir %{_libdir}/mold
 %{_libdir}/mold/mold-wrapper.so
 %dir %{_libexecdir}/mold
-%{_libexecdir}/mold/ld
+%attr(755,root,root) %{_libexecdir}/mold/ld
 %{_mandir}/man1/mold.1*
 %{_mandir}/man1/ld.mold.1*
